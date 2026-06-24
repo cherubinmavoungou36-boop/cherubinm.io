@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact</title>
+    <link rel="stylesheet" href="CSS/Css_page_contact.css" >
+
+</head>
+<body>
+    <header class="main-header">
+        <a href="index.html" class="logo-container">
+            <img src="imagesprojets/logo.jpeg" alt="Logo du groupe la passerelle-network" class="header-logo" width="95">
+        </a>
+
+    <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="cataloguevv.html">Catalogue</a>
+        <a href="produit.html">Produit</a>
+        <a href="a-propos.html">À Propos</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="montions-legales.html"> Mention légale</a>
+    </nav>
+</header>
+
+<main class="contact-container">
+        
+        <section class="contact-intro">
+            <h1>Contactez-nous</h1>
+            <p>Une question sur nos services ? Une demande de configuration ou un devis personnalisé pour du matériel ? Remplissez le formulaire ci-dessous, nos équipes vous répondront en moins de 48 heures.</p>
+        </section>
+
+        <div class="contact-grid">
+            
+            <form action="https://formspree.io/f/xbdeabgz" method="POST" class="contact-form">
+                
+                <div class="form-group">
+                    <label for="user-name">Nom complet / Entreprise <span class="required">*</span></label>
+                    <input type="text" id="user-name" name="name" placeholder="MAVOUNGOU Chérubin  / Société ACME" required autocomplete="name">
+                </div>
+
+                <div class="form-double-row">
+                    <div class="form-group">
+                        <label for="user-email">Adresse e-mail <span class="required">*</span></label>
+                        <input type="email" id="user-email" name="email" placeholder="cherubinmavoungou36@gmail.com" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="user-phone">Numéro de téléphone <span class="required">*</span></label>
+                        <input type="tel" id="user-phone" name="phone" placeholder="+242 06 771 42 68" required autocomplete="tel">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject-input">Objet de votre demande <span class="required">*</span></label>
+                    <input type="text" id="subject-input" name="subject" placeholder="Demande de devis / Maintenance réseau" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-message">Votre message <span class="required">*</span></label>
+                    <textarea id="user-message" name="message" rows="6" placeholder="Décrivez en détail votre besoin ou le matériel informatique souhaité..." required></textarea>
+                </div>
+
+                <div class="form-captcha">
+                    <div data-netlify-recaptcha="true"></div>
+                    <label class="checkbox-container">
+                        <input type="checkbox" required>
+                        <span class="checkmark"></span>
+                        Je certifie que je ne suis pas un robot <span class="required">*</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">Envoyer la demande</button>
+            </form>
+
+            <aside class="contact-info-block">
+                <div class="info-card">
+                    <h3>Nos Coordonnées</h3>
+                    <p><strong>📍 Adresse :</strong> 09 Avenue Jean Jacque M, Dolisie  </p>
+                    <p><strong>📞 Téléphone :</strong> +242 06 771 42</p>
+                    <p><strong>✉️ E-mail :</strong>cherubinmavoungou36@gmail.com </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Horaires d'ouverture</h3>
+                    <p><strong>Lundi - Vendredi :</strong> 8h30 - 12h30 / 14h00 - 18h00</p>
+                    <p><strong>Samedi - Dimanche :</strong> Fermé (Maintenance d'urgence uniquement)</p>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+    <footer>
+        <div class="footer-logo-container">
+             <img src="imagesprojets/logo.jpeg" alt="Logo La Passerelle Network" width="35" class="footer-logo">
+        </div>
+
+        <p class="footer-text">&copy; 2026 Groupe La Passerelle Network. Tous droits réservés.| <a href="mentions-legales.html">Mentions légales</a></p>
+
+        <div class="footer-logo-container">
+            <img src="imagesprojets/logo.jpeg" alt="Logo La Passerelle Network"  width="35" class="footer-logo">
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cataloguevv</title>
+    <link rel="stylesheet" href="CSS/Css_page_cataloguevv.css" >
+</head>
+<body>
+    
+<header class="main-header">
+        <a href="index.html" class="logo-container">
+            <img src="imagesprojets/logo.jpeg" alt="Logo du groupe la passerelle-network" class="header-logo" width="95">
+        </a>
+
+    <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html" >Accueil</a>
+        <a href="services.html" >Services</a>
+        <a href="cataloguevv.html" class="active">Catalogue</a>
+        <a href="produit.html" >Produit</a>
+        <a href="a-propos.html" >À Propos</a>
+        <a href="contact.html" >Contact</a>
+        <a href="montions-legales.html" > Mention légale</a>
+    </nav>
+
+</header>
+    <a href="services.html" class="btn-back">←</a>
+    <section class="catalog-controls">
+    <div class="filters-group">
+        <label for="filter-category">Catégorie :</label>
+        <select id="filter-category">
+            <option value="all">Tous les produits</option>
+            <option value="equipements">Équipements</option>
+            <option value="materiels">Matériels informatique</option>
+            <option value="accessoires">Accessoires</option>
+        </select>
+
+        <label for="filter-brand">Marque :</label>
+        <select id="filter-brand">
+            <option value="all">Toutes les marques</option>
+            <option value="dell">Dell</option>
+            <option value="cisco">Cisco</option>
+            <option value="logitech">Logitech</option>
+            <option value="HP">HP</option>
+        </select>
+    </div>
+
+    <div class="sort-group">
+        <label for="sort-price">Trier par :</label>
+        <select id="sort-price">
+            <option value="default">Par défaut</option>
+            <option value="asc">Prix : du - cher au + cher</option>
+            <option value="desc">Prix : du + cher au - cher</option>
+        </select>
+    </div>
+</section>
+
+<main class="products-grid" id="products-container">
+    <article class="product-card" data-category="materiels" data-brand="dell" data-price="750">
+        <img src="imagesprojets/materiels/pc.jfif" alt="PC Portable Dell Pro" loading="lazy">
+        <h3>PC Portable Dell Pro</h3>
+        <p class="brand">Marque : Dell</p>
+        <p class="price">Prix : 750 €</p>
+        <a href="produit.html" class="btn-view">Voir la fiche</a>
+    </article>
+
+    <article class="product-card" data-category="equipements" data-brand="cisco" data-price="1200">
+        <img src="imagesprojets/materiels/switchs.jfif" alt="Switch Réseau Cisco 24 ports" loading="lazy">
+        <h3>Switch Cisco 24 Ports</h3>
+        <p class="brand">Marque : Cisco</p>
+        <p class="price">Prix : 1200 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+    <article class="product-card" data-category="accessoires" data-brand="logitech" data-price="45">
+        <img src="imagesprojets/Accessoires/sourisergo.jpg" alt="Souris ergonomique Logitech" loading="lazy">
+        <h3>Souris Sans Fil Pro</h3>
+        <p class="brand">Marque : Logitech</p>
+        <p class="price">Prix : 45 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+    
+    <article class="product-card" data-category="accessoires" data-brand="ubiquiti" data-price="175">
+        <img src="imagesprojets/materiels/bornew.jfif" alt="borne wi-fi ubiquiti " >
+        <h3>Borne wi-fi 6Ubiquiti UNIFI 6UPro</h3>
+        <p class="brand">Marque : ubiquiti</p>
+        <p class="price">Prix : 175 €</p>
+        <a href="" class="btn-view">voir la fiche</a>
+    </article>
+
+    <article class="product-card" data-category="accessoires" data-brand="dell" data-price="89">
+        <img src="imagesprojets/Accessoires/claviercorsair.jfif" alt=" clavier mecanique silencieux Business" >
+        <h3>Clavier Mécanique Silencieux Business</h3>
+        <p class="brand">Marque : Dell</p>
+        <p class="price">Prix : 89 €</p>
+        <a href="" class="btn-view"> voir la fiche</a>
+    </article>
+
+    <article class="product-card" data-category="accessoires" data-brand="belkin" data-price="15">
+        <img src="imagesprojets/Accessoires/cablereseau.jfif" alt="câble reseau RJ45 Catégorie 6A" >
+        <h3>Câble reseau RJ45 Catégorie 6A</h3>
+        <p class="brand">Marque : Belkin</p>
+        <p class="price">prix : 15 €</p>
+        <a href="" class="btn-view"> Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category=" accessoires" data-brand="samsung" data-price="175">
+        <img src="imagesprojets/Accessoires/disquesamsung.jfif" alt=" Disque SSD Externe Ultra-Rapide NVMe 1 To">
+        <h3>Disque SSD Externe Ultra-Rapide NVMe 1 To</h3>
+        <p class="brand">Marque : samsung</p>
+        <p class="price">Prix : 175 €</p>
+        <a href="" class="btn-view"> Voir la fiche</a>
+    </article>
+
+    <article class="product-card" data-category="accessoires" data-brand="kingston" data-price="42">
+        <img src="imagesprojets/Accessoires/usbking.jfif" alt="Clé USB 3.2 Sécurisée par Empreinte">
+        <h3>Clé USB 3.2 Sécurisée par Empreinte 128 Go</h3>
+        <p class="brand">Marque : Kingston</p>
+        <p class="price">Prix : 42 €</p>
+        <a href=""class ="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="accessoires" data-brand="LaCie" data-price="79">
+        <img src="imagesprojets/Accessoires/disquedur.jfif" alt="Disque Dur Externe Robuste">
+        <h3>Disque Dur Externe Robuste 2 To HDD</h3>
+        <p class="brand">Marque : LaCie</p>
+        <p class="price">Prix : 79 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+    <article class="product-card" data-category="accessoires" data-brand="StarTech" data-price="25">
+        <img src="imagesprojets/Accessoires/adaptateur.jfif" alt="Adaptateur Double Écran">
+        <h3>Adaptateur Double Écran DisplayPort vers HDMI</h3>
+        <p class="brand">Marque : StarTech</p>
+        <p class="price">prix : 25 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="Accessoirs" data-brand="Logitech" data-price="65">
+        <img src="imagesprojets/Accessoires/webcam.jfif" alt="Webcam Professionnelle">
+        <h3>Webcam Professionnelle 2K avec Cache Privé</h3>
+        <p class="brand">Marque : Logitech</p>
+        <p class="price">Prix : 65 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="Accessoires " data-brand="Jobra" data-price="120">
+        <img src="imagesprojets/Accessoires/casque.jfif" alt="Casque Micro Anti-Bruit Sans Fil">
+        <h3>Casque Micro Anti-Bruit Sans Fil (Bluetooth)</h3>
+        <p class="brand">Marque : Jobra</p>
+        <p class="price">prix : 120 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    
+    <article class="product-card" data-category="materiels" data-brand="hp" data-price="599">
+        <img src="imagesprojets/materiels/UnitéC_hp.jfif" alt="Unité central bureatique ">
+        <h3>Unité Centrale Bureautique Compacte</h3>
+        <p class="brand">Marque : HP</p>
+        <p class="price">prix : 599 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="materiels" data-brand="Dell" data-price="599">
+        <img src="imagesprojets/materiels/UnitéC_Dell.jfif" alt="Unité central bureautique">
+        <h3>Unité Centrale Bureautique Compacte</h3>
+        <p class="brand">Marque : Dell</p>
+        <p class="price">prix : 550 €</p>    
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="materiels" data-brand="Lenovo" data-price="600">
+        <img src="imagesprojets/materiels/stationTrv_Lenovo.jfif" alt="">
+        <h3>Station de Travail Graphique Performante</h3>
+        <p class="brand">Marque : Lenovo</p>
+        <p class="price">prix : 600 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="materiels" data-brand="liyama" data-price="149">
+        <img src="imagesprojets/materiels/MoniteurPro.jfif" alt="Moniteur Professionnel">
+        <h3>Moniteur Professionnel 24" Full HD</h3>
+        <p class="brand">Marque : Liyama</p>
+        <p class="price">prix : 149 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="materiels" data-brand="philips" data-price="249">
+        <img src="imagesprojets/materiels/Ecran_philips.jfif" alt="">
+        <h3>Écran Incurvé 27" Haute Définition (Design / Code)</h3>
+        <p class="brand">Marque : philips</p>
+        <p class="price">prix : 249 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="equipements" data-brand="Dell" data-price="2300">
+        <img src="imagesprojets/materiels/Serveur_d.jfif" alt="Serveur de données">
+        <h3>Serveur de Données d'Entreprise PowerEdge</h3>
+        <p class="brand">Marque : Dell</p>
+        <p class="price">prix : 2300 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="materiels" data-brand="Cisco" data-price="420">
+        <img src="imagesprojets/materiels/Routeur VPN.jfif" alt="Routeur VPN">
+        <h3>Routeur VPN Sécurisé Pro</h3>
+        <p class="brand">Marque : Cisco</p>
+        <p class="price">prix : 420 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="materiels" data-brand="Suprema" data-price="210">
+        <img src="imagesprojets/équipements/Lecteur de badge.jfif" alt="Lecteur de Badge">
+        <h3>Lecteur de Badge Centralisé IP</h3>
+        <p class="brand">Marque : Suprema</p>
+        <p class="price">prix : 210 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="materiels" data-brand="Axis Communication" data-price="380">
+        <img src="imagesprojets/équipements/interphone.jfif" alt="Interphone Vidéo Connecté">
+        <h3>Interphone Vidéo Connecté Professionnel (PoE)</h3>
+        <p class="brand">Marque : Axis Communication </p>
+        <p class="price">prix : 380 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="materiels" data-brand="Synology Surveillance" data-price="449">
+        <img src="imagesprojets/équipements/Enregistreur vidéo.jfif" alt="Enregistreur Vidéo Réseau">
+        <h3>Enregistreur Vidéo Réseau (NVR) 8 Canaux</h3>
+        <p class="brand">Marque : Synology Surveillance </p>
+        <p class="price">Prix : 449 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="materiels" data-brand="Asus" data-price="1120">
+        <img src="imagesprojets/équipements/ultrabook .jfif" alt="ultrabook Pro">
+        <h3>ultrabook Pro Ecran Tactile 14</h3>
+        <p class="brand">Marque : Asus</p>
+        <p class="price">Prix : 1120 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="materiels" data-brand="Hp" data-price="899">
+        <img src="imagesprojets/équipements/Ordinateur.jfif" alt="Ordinateur">
+        <h3>Ordinateur tout en un 24</h3>
+        <p class="brand">Marque : Hp </p>
+        <p class="price">prix : 899 €</p>
+        <a href="" class="btn-view">Voir la fiche </a>
+    </article>
+
+    <article class="product-card" data-category="accessoires" data-brand="Logitech" data-price="85">
+        <img src="imagesprojets/Accessoires/pack clavier et souris ergo.jfif" alt="pack clavier et souris">
+        <h3>Pack Clavier + Souris Sans Fil Ergonomique</h3>
+        <p class="brand">Marque : Logitech</p>
+        <p class="price">Prix : 85 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+    <article class="product-card" data-category="accessoires" data-brand="Anker" data-price="45">
+        <img src="imagesprojets/Accessoires/hub multiport.jfif" alt="Adaptateur de voyage Compact">
+        <h3>Hub Multiport USB-C (4K HDMI, SD, USB 3.0)</h3>
+        <p class="brand">Marque : Anker</p>
+        <p class="price">Prix : 45 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+    <article class="product-card" data-category="equipements" data-brand="HP" data-price="410">
+        <img src="imagesprojets/imprimente.jfif" alt="Imprimante Laser">
+        <h3>Imprimante Laser Color LaserJet Pro</h3>
+        <p class="brand">Marque : HP</p>
+        <p class="price">Prix : 410 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+    <article class="product-card" data-category="Accessoires" data-brand="Belkin" data-price="25">
+        <img src="imagesprojets/Accessoires/câble hdmi.jfif" alt=" Câble hdmi 2.1 ">
+        <h3>Câble HDMI 2.1 Ultra High Speed - 2 mètres</h3>
+        <p class="brand">Marque : Belkin</p>
+        <p class="price">prix : 25 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+    <article class="product-card" data-category="Accessoires" data-brand="Anker" data-price="29">
+        <img src="imagesprojets/Accessoires/câble de trf de don.jfif" alt="Câble de transfert de données">
+        <h3>Câble USB-C vers USB-C 100W Thunderbolt 4 - 1 mètre</h3>
+        <p class="brand">Marque : Anker</p>
+        <p class="price">prix : 29 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+    
+    <article class="product-card" data-category="Accessoires" data-brand="APC" data-price="8">
+        <img src="imagesprojets/Accessoires/câble d'alimentation.jfif" alt="Câble d'Alimentationsecteur tripolaire renforcé">
+        <h3>Câble d'Alimentation PC / Serveur C13 standard - 1.8 mètre</h3>
+        <p class="brand">Marque : APC</p>
+        <p class="price">Prix : 8 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+    
+    <article class="product-card" data-category="Accessoires" data-brand="Huber_Suhner" data-price="35">
+        <img src="imagesprojets/Accessoires/Jarrestière O.jfif" alt="Jarrestière Optique">
+        <h3>Jarretière Optique Monomode LC/LC Duplex - 5 mètres</h3>
+        <p class="brand">Marque : Huber_Suhner</p>
+        <p class="price">prix : 35 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+
+    <article class="product-card" data-category="materiel" data-brand="amd" data-price="520">
+        <img src="imagesprojets/materiels/Processeur.jpg" alt="Processeur">
+        <h3>Processeur (CPU)</h3>
+        <p class="brand">Marque : AMD</p>
+        <p class="price">prix : 520 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+    <article class="product-card" data-category="materiel" data-brand="hp" data-price="410">
+        <img src="imagesprojets/équipements/imprimente.jfif" alt="Imprimante lazer">
+        <h3>Imprimante  </h3>
+        <p class="brand">Marque : HP</p>
+        <p class="price">prix : 410 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+    <article class="product-card" data-category="équipements" data-brand="APC" data-price="95">
+        <img src="imagesprojets/équipements/onduleur.jfif" alt="enduleur de Protection">
+        <h3>Onduleur de Protection 4 Prises (UPS)</h3>
+        <p class="brand">Marque : APC</p>
+        <p class="price">prix : 95 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+
+
+    <article class="product-card" data-category="equipements" data-brand="Fujitsu" data-price="470">
+        <img src="imagesprojets/équipements/Scanner de Document .jfif" alt="Scanner de Documents">
+        <h3>Scanner de Documents R-V </h3>
+        <p class="brand">Marque : Fujitsu</p>
+        <p class="price">prix : 470 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+     <article class="product-card" data-category="equipements" data-brand="Corsair" data-price="145">
+        <img src="imagesprojets/équipements/Baie de stockage.jfif" alt="Boitier d'alimentation">
+        <h3>Boîtier d'Alimentation PC</h3>
+        <p class="brand">Marque : Corsair</p>
+        <p class="price">prix : 145 €</p>
+        <a href="" class="btn-view">Voir la fiche</a>
+    </article>
+
+</main>
+
+
+<!-- Message si aucun produit ne correspond (Accessibilité) -->
+<div id="no-products-message" style="display: none; text-align: center; margin: 40px auto;" aria-live="polite">
+    <p>Aucun produit ne correspond à vos critères de recherche.</p>
+</div>
+
+
+    <footer>
+        <div class="footer-logo-container">
+             <img src="imagesprojets/logo.jpeg" alt="Logo La Passerelle Network" width="35" class="footer-logo">
+        </div>
+
+        <p class="footer-text">&copy; 2026 Groupe La Passerelle Network. Tous droits réservés.| <a href="mentions-legales.html">Mentions légales</a></p>
+
+        <div class="footer-logo-container">
+            <img src="imagesprojets/logo.jpeg" alt="Logo La Passerelle Network"  width="35" class="footer-logo">
+        </div>
+    </footer>
+
+    <script src="JavaScript/codeJs.js" defer></script>
+    
+</body>
+
+</html>

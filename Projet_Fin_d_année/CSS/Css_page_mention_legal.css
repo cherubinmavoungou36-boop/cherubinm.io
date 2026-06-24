@@ -1,0 +1,282 @@
+
+    /* --- RESPONSIVE (MOBILE) --- */
+@media (max-width: 768px) {
+    .catalog-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filters-group, .sort-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .catalog-controls select {
+        width: 100%;
+    }
+}
+
+:root {
+    --primary-color: #0a192f;     /* Bleu nuit (Fond du site) */
+    --secondary-color: #ff6b00;   /* Orange (Identité & Actions) */
+    --bg-card: #CBD5E1;           /* Gris clair pour le fond des services */
+    --text-dark: #1e293b;         /* Gris très foncé pour une lecture propre sur fond clair */
+    --btn-color: #0056b3;         /* Bleu royal pour les boutons */
+    --btn-hover: #004085;         /* Bleu foncé au survol */
+    --couleur-contour: #ff6b00;
+} 
+
+
+ .header-logo {
+    /* Crée un contour net de 2px autour des formes transparentes du logo */
+    filter: drop-shadow(2px 0px 0px var(--couleur-contour))
+            drop-shadow(-2px 0px 0px var(--couleur-contour))
+            drop-shadow(0px 2px 0px var(--couleur-contour))
+            drop-shadow(0px -2px 0px var(--couleur-contour));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+main {
+         /* Empêche le contenu de trop s'étaler sur les grands écrans */
+    margin: 40px auto;      /* 40px en haut/bas, et "auto" centre la page horizontalement */
+    padding: 0 5%;          /* Crée la marge de sécurité de 5% sur les côtés pour mobile */
+    box-sizing: border-box;
+    margin-top: 100px !important;
+}
+
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--primary-color); /* Ton bleu nuit */
+    color: #ffffff;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+} 
+   
+
+/* 2. LE HEADER : Bloqué en haut de l'écran */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #0a192f; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    
+    /* Propriétés magiques pour l'immobilité */
+    position: fixed;    /* Décolle le header pour le faire flotter */
+    top: 0;             /* Le colle au plafond de l'écran */
+    left: 0;            /* Le colle au bord gauche */
+    width: 100%;        /* Force la pleine largeur */
+    z-index: 1000;      /* Le place au-dessus des cartes de services et des boutons */
+}
+
+/* 3. LE CONTENEUR PRINCIPAL : Poussé vers le bas */
+main, .slides-wrapper, .legal-container {
+    max-width: 1500px;      
+    /* IMPORTANT : Le premier chiffre (120px) crée l'espace vide en haut pour que 
+       le contenu commence juste EN DESSOUS du header flottant */
+    margin: 120px auto 40px auto; 
+    padding: 0 5%;          
+    box-sizing: border-box;
+}
+
+/* 1. L'effet au passage du curseur (Survol / Hover) */
+.main-header .nav-links a:hover {
+    color: var(--secondary-color); /* Le texte passe à l'orange au survol */
+}
+
+/* 2. La couleur du texte de la page actuelle (Active) */
+.main-header .nav-links a.active {
+    color: var(--secondary-color); /* Le texte reste orange pour la page active */
+}
+
+/* 3. La petite barre en dessous du nom de la page actuelle */
+.main-header .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #00bfff; /* La barre devient orange */
+    border-radius: 2px;
+    text-decoration: none;
+}
+
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.logo span {
+    color: var(--btn-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-weight: 600;
+    color: #ffffff;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--btn-color);
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* --- CONFIGURATION DE LA PAGE MENTIONS LÉGALES --- */
+.legal-container {
+    max-width: 900px; /* Plus étroit que le catalogue pour faciliter la lecture des longs textes */
+    margin: 50px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.legal-header {
+    text-align: center;
+    margin-top: 80px;
+    margin-bottom: 40px;
+}
+
+.legal-header h1 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--bg-card); /* Bleu nuit corporate */
+    font-size: 36px;
+    margin-top: 120px;
+    margin-bottom: 5px;
+}
+
+.legal-header p {
+    color: var(--bg-card);
+    font-style: italic;
+    font-size: 14px;
+}
+
+/* Style des sections sous forme de cartes d'information */
+.legal-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.legal-card h2 {
+    font-family: 'Poppins', sans-serif;
+    color: #0a192f;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ff6b00; /* Ligne de séparation orange fine */
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.legal-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #475569; /* Gris lisible */
+    margin-bottom: 12px;
+}
+
+.legal-card p:last-child {
+    margin-bottom: 0; /* Évite les espaces vides inutiles en bas de bloc */
+}
+
+/* Style cosmétique pour les e-mails et adresses de sites */
+.legal-card code {
+    background-color: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: #0a192f;
+    font-size: 14px;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 600px) {
+    .legal-container {
+        margin: 30px auto;
+    }
+    
+    .legal-header h1 {
+        font-size: 28px;
+    }
+    
+    .legal-card {
+        padding: 20px;
+    }
+}
+
+
+footer {
+    background-color: #00bfff; /* Ta couleur bleu clair */
+    color: #ffffff;
+    padding: 15px 3%; /* 3% d'espace sur les côtés pour que les logos ne collent pas violemment à l'écran */
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    
+    /* --- CONFIGURATION FLEXBOX POUR L'ALIGNEMENT AUX COINS --- */
+    display: flex;
+    justify-content: space-between; /* Pousse les blocs vers les extrémités */
+    align-items: center; /* Centre verticalement les logos et le texte */
+}
+
+/* Gestion de l'espace des blocs de logos */
+.footer-logo-container {
+    flex: 1; /* Donne une taille égale aux deux blocs de logos pour équilibrer le texte au milieu */
+    display: flex;
+    align-items: center;
+}
+
+/* Pousse spécifiquement le deuxième logo tout à fait à droite */
+.footer-logo-container:last-of-type {
+    justify-content: flex-end;
+}
+
+/* Style des images des logos dans le footer */
+.footer-logo {
+    height: 40px; /* Plus petit que dans le header pour rester discret */
+    width: auto;
+    object-fit: contain;
+    background-color: #ffffff; /* Fond blanc propre pour faire ressortir le logo */
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+/* Style du texte de copyright */
+.footer-text {
+    flex: 2; /* Donne plus d'espace au texte */
+    text-align: center; /* Force le texte à rester parfaitement au milieu */
+    margin: 0;
+}
+
+/* Liens éventuels dans le footer */
+footer a {
+    color: #ff6b00;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+

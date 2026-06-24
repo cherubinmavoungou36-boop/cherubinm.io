@@ -1,0 +1,368 @@
+
+                /* --- RESPONSIVE (MOBILE) --- */
+@media (max-width: 768px) {
+    .catalog-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filters-group, .sort-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .catalog-controls select {
+        width: 100%;
+    }
+}
+
+:root {
+    --primary-color: #0a192f;     /* Bleu nuit (Fond du site) */
+    --secondary-color: #ff6b00;   /* Orange (Identité & Actions) */
+    --bg-card: #CBD5E1;           /* Gris clair pour le fond des services */
+    --text-dark: #1e293b;         /* Gris très foncé pour une lecture propre sur fond clair */
+    --btn-color: #0056b3;         /* Bleu royal pour les boutons */
+    --btn-hover: #004085;         /* Bleu foncé au survol */
+    --couleur-contour: #ff6b00;
+} 
+
+ .header-logo {
+    /* Crée un contour net de 2px autour des formes transparentes du logo */
+    filter: drop-shadow(2px 0px 0px var(--couleur-contour))
+            drop-shadow(-2px 0px 0px var(--couleur-contour))
+            drop-shadow(0px 2px 0px var(--couleur-contour))
+            drop-shadow(0px -2px 0px var(--couleur-contour));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0a192f; /* Ton bleu nuit */
+    color: white;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+} 
+   
+
+/* 2. LE HEADER : Bloqué en haut de l'écran */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #0a192f; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    
+    /* Propriétés magiques pour l'immobilité */
+    position: fixed;    /* Décolle le header pour le faire flotter */
+    top: 0;             /* Le colle au plafond de l'écran */
+    left: 0;            /* Le colle au bord gauche */
+    width: 100%;        /* Force la pleine largeur */
+    z-index: 1000;      /* Le place au-dessus des cartes de services et des boutons */
+}
+
+/* 3. LE CONTENEUR PRINCIPAL : Poussé vers le bas */
+main, .slides-wrapper, .legal-container {
+    max-width: 1500px;      
+    /* IMPORTANT : Le premier chiffre (120px) crée l'espace vide en haut pour que 
+       le contenu commence juste EN DESSOUS du header flottant */
+    margin: 120px auto 40px auto; 
+    padding: 0 5%;          
+    box-sizing: border-box;
+}
+
+/* 1. L'effet au passage du curseur (Survol / Hover) */
+.main-header .nav-links a:hover {
+    color: var(--secondary-color); /* Le texte passe à l'orange au survol */
+}
+
+/* 2. La couleur du texte de la page actuelle (Active) */
+.main-header .nav-links a.active {
+    color: var(--secondary-color); /* Le texte reste orange pour la page active */
+}
+
+/* 3. La petite barre en dessous du nom de la page actuelle */
+.main-header .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #00bfff; /* La barre devient orange */
+    border-radius: 2px;
+    text-decoration: none;
+}
+
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.logo span {
+    color: var(--btn-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-weight: 600;
+    color: #ffffff;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--btn-color);
+}
+
+a {
+    text-decoration: none;
+}
+
+
+.contact-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.contact-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-intro h1 {
+    color: #0a192f; /* Bleu nuit corporate */
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.contact-intro p {
+    color: #ffffff;
+    max-width: 800px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Grille principale : Formulaire à gauche, Infos à droite */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Le formulaire prend plus de place */
+    gap: 40px;
+    align-items: start;
+}
+
+/* --- STYLE DU FORMULAIRE --- */
+.contact-form {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+/* Ligne double pour Email et Téléphone côte à côte */
+.form-double-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.contact-form label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #0a192f;
+}
+
+.contact-form .required {
+    color: #ff6b00; /* Astérisque orange */
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form textarea {
+    font-family: 'Poppins', sans-serif;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #1a252f;
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+/* Effets de focus pour l'accessibilité */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #ff6b00; /* Changement de bordure en Orange */
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+}
+
+/* Zone Anti-spam */
+.form-captcha {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #666666;
+    cursor: pointer;
+}
+
+/* --- BOUTON D'ENVOI (ORANGE D'ACTION) --- */
+.btn-submit {
+    font-family: 'Poppins', sans-serif;
+    background-color: #ff6b00; /* Orange corporate */
+    color: #ffffff;
+    border: none;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%; /* Prend toute la largeur sur le formulaire */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+}
+
+.btn-submit:hover {
+    background-color: #ea580c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 107, 0, 0.3);
+}
+
+/* --- COLONNE INFOS COMPLÉMENTAIRES --- */
+.contact-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    background-color: #f4f6f9; /* Inversion de couleur : fond bleu nuit */
+    color: black;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.info-card h3 {
+    margin-top: 0;
+    color: #ff6b00; /* Titre de carte en orange */
+    font-size: 18px;  
+    border-bottom: 2px solid rgba(255, 107, 0, 0.2);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+/* --- RESPONSIVE DESIGN (MOBILE & TABLETTE) --- */
+@media (max-width: 900px) {
+    .contact-grid {
+        grid-template-columns: 1fr; /* Formulaire et infos s'empilent verticalement */
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-double-row {
+        grid-template-columns: 1fr; /* Email et Tel s'empilent sur petit écran */
+        gap: 0;
+    }
+    
+    .contact-form {
+        padding: 20px;
+    }
+    
+    .contact-intro h1 {
+        font-size: 28px;
+    }
+}
+
+
+footer {
+    background-color: #00bfff; /* Ta couleur bleu clair */
+    color: #ffffff;
+    padding: 15px 3%; /* 3% d'espace sur les côtés pour que les logos ne collent pas violemment à l'écran */
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    
+    /* --- CONFIGURATION FLEXBOX POUR L'ALIGNEMENT AUX COINS --- */
+    display: flex;
+    justify-content: space-between; /* Pousse les blocs vers les extrémités */
+    align-items: center; /* Centre verticalement les logos et le texte */
+}
+
+/* Gestion de l'espace des blocs de logos */
+.footer-logo-container {
+    flex: 1; /* Donne une taille égale aux deux blocs de logos pour équilibrer le texte au milieu */
+    display: flex;
+    align-items: center;
+}
+
+/* Pousse spécifiquement le deuxième logo tout à fait à droite */
+.footer-logo-container:last-of-type {
+    justify-content: flex-end;
+}
+
+/* Style des images des logos dans le footer */
+.footer-logo {
+    height: 40px; /* Plus petit que dans le header pour rester discret */
+    width: auto;
+    object-fit: contain;
+    background-color: #ffffff; /* Fond blanc propre pour faire ressortir le logo */
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+/* Style du texte de copyright */
+.footer-text {
+    flex: 2; /* Donne plus d'espace au texte */
+    text-align: center; /* Force le texte à rester parfaitement au milieu */
+    margin: 0;
+}
+
+/* Liens éventuels dans le footer */
+footer a {
+    color: #ff6b00;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+

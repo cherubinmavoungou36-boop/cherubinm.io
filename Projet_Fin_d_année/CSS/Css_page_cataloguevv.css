@@ -1,0 +1,380 @@
+
+:root {
+    --primary-color: #0056b3;    /* Bleu royal */
+    --primary-hover: #004085;   /* Bleu foncé */
+    --secondary-color: #ff6b00; /* Orange */
+    --dark-color: #1a252f;       /* Anthracite */
+    --light-bg: #f8f9fa;         /* Fond gris très clair */
+    --card-bg: #ffffff;          /* Fond blanc des cartes */
+    --text-muted: #666666;       /* Gris pour le texte secondaire */
+    --price-color: #e67e22;      /* Couleur orange/marron pour le prix */
+    --border-color: #dddddd;     /* Bordures des selects */
+    --couleur-contour: #ff6b00;
+}
+
+ .header-logo {
+    /* Crée un contour net de 2px autour des formes transparentes du logo */
+    filter: drop-shadow(2px 0px 0px var(--couleur-contour))
+            drop-shadow(-2px 0px 0px var(--couleur-contour))
+            drop-shadow(0px 2px 0px var(--couleur-contour))
+            drop-shadow(0px -2px 0px var(--couleur-contour));
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0a192f; 
+    color: var(--dark-color);
+    padding: 0px;
+    margin: 0px;
+    
+}
+
+.btn-back {
+    display: inline-block;
+    padding: 14px 35px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 50px;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 135px;
+    margin-bottom: 15px;
+    margin-left: 20px;
+}
+
+.btn-navigation {
+    display: inline-block;
+    padding: 14px 35px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 50px;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 200px;
+    margin-bottom: 0;
+}
+
+.btn-navigation {
+    position: fixed; 
+    right: 30px;
+    bottom: 30px;
+    z-index: 1000;
+   
+}
+
+.btn-navigation:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-navigation:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.catalog-controls {
+    display: flex;
+    width: 95%;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    margin-left: 40px;
+}
+
+.filters-group, .sort-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.catalog-controls label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--dark-color);
+}
+
+.catalog-controls select {
+    padding: 8px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--dark-color);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.catalog-controls select:focus {
+    border-color: var(--primary-color);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 18px;
+    margin: 10px 0 5px 0;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.product-card .brand {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.product-card .price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--price-color);
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+.btn-view {
+    display: block;
+    text-align: center;
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-view:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color); 
+    color: var(--card-bg);
+}
+
+@media (max-width: 768px) {
+    .catalog-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filters-group, .sort-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .catalog-controls select {
+        width: 100%;
+    }
+}
+
+main {
+         /* Empêche le contenu de trop s'étaler sur les grands écrans */
+    margin: 40px auto;      /* 40px en haut/bas, et "auto" centre la page horizontalement */
+    padding: 0 5%;          /* Crée la marge de sécurité de 5% sur les côtés pour mobile */
+    box-sizing: border-box;
+    margin-top: 10px !important;
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0a192f; /* Ton bleu nuit */
+    color: #ffffff;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+} 
+   
+
+/* 2. LE HEADER : Bloqué en haut de l'écran */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #0a192f; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    
+    /* Propriétés magiques pour l'immobilité */
+    position: fixed;    /* Décolle le header pour le faire flotter */
+    top: 0;             /* Le colle au plafond de l'écran */
+    left: 0;            /* Le colle au bord gauche */
+    width: 100%;        /* Force la pleine largeur */
+    z-index: 1000;      /* Le place au-dessus des cartes de services et des boutons */
+}
+
+/* 3. LE CONTENEUR PRINCIPAL : Poussé vers le bas */
+main, .slides-wrapper, .legal-container {
+    max-width: 1500px;/* IMPORTANT : Le premier chiffre (120px) crée l'espace vide en haut pour que 
+       le contenu commence juste EN DESSOUS du header flottant */
+    margin: 120px auto 40px auto; 
+    padding: 0 5%;          
+    box-sizing: border-box;
+}
+
+/* 1. L'effet au passage du curseur (Survol / Hover) */
+.main-header .nav-links a:hover {
+    color: var(--secondary-color); /* Le texte passe à l'orange au survol */
+}
+
+/* 2. La couleur du texte de la page actuelle (Active) */
+.main-header .nav-links a.active {
+    color: var(--secondary-color); /* Le texte reste orange pour la page active */
+}
+
+/* 3. La petite barre en dessous du nom de la page actuelle */
+.main-header .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #00bfff; /* La barre devient orange */
+    border-radius: 2px;
+    text-decoration: none;
+}
+
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-weight: 600;
+    color: var(--card-bg);
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-color);
+}
+
+
+footer {
+    background-color: #00bfff; /* Ta couleur bleu clair */
+    color: #ffffff;
+    padding: 15px 3%; /* 3% d'espace sur les côtés pour que les logos ne collent pas violemment à l'écran */
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+    
+    /* --- CONFIGURATION FLEXBOX POUR L'ALIGNEMENT AUX COINS --- */
+    display: flex;
+    justify-content: space-between; /* Pousse les blocs vers les extrémités */
+    align-items: center; /* Centre verticalement les logos et le texte */
+}
+
+/* Gestion de l'espace des blocs de logos */
+.footer-logo-container {
+    flex: 1; /* Donne une taille égale aux deux blocs de logos pour équilibrer le texte au milieu */
+    display: flex;
+    align-items: center;
+}
+
+/* Pousse spécifiquement le deuxième logo tout à fait à droite */
+.footer-logo-container:last-of-type {
+    justify-content: flex-end;
+}
+
+/* Style des images des logos dans le footer */
+.footer-logo {
+    height: 40px; /* Plus petit que dans le header pour rester discret */
+    width: auto;
+    object-fit: contain;
+    background-color: #ffffff; /* Fond blanc propre pour faire ressortir le logo */
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+/* Style du texte de copyright */
+.footer-text {
+    flex: 2; /* Donne plus d'espace au texte */
+    text-align: center; /* Force le texte à rester parfaitement au milieu */
+    margin: 0;
+}
+
+/* Liens éventuels dans le footer */
+footer a {
+    color: #ff6b00;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+a {
+    text-decoration: none;
+}
+

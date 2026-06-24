@@ -1,0 +1,303 @@
+
+    :root {
+    --primary-color: #0a192f;     /* Bleu nuit (Fond du site) */
+    --secondary-color: #ff6b00;   /* Orange (Identité & Actions) */
+    --bg-card: #CBD5E1;           /* Gris clair pour le fond des services */
+    --text-dark: #1e293b;         /* Gris très foncé pour une lecture propre sur fond clair */
+    --btn-color: #0056b3;         /* Bleu royal pour les boutons */
+    --btn-hover: #004085;         /* Bleu foncé au survol */
+    --couleur-contour: #ff6b00;
+} 
+                /* --- RESPONSIVE (MOBILE) --- */
+@media (max-width: 768px) {
+    .catalog-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filters-group, .sort-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .catalog-controls select {
+        width: 100%;
+    }
+}
+
+ .header-logo {
+    /* Crée un contour net de 2px autour des formes transparentes du logo */
+    filter: drop-shadow(2px 0px 0px var(--couleur-contour))
+            drop-shadow(-2px 0px 0px var(--couleur-contour))
+            drop-shadow(0px 2px 0px var(--couleur-contour))
+            drop-shadow(0px -2px 0px var(--couleur-contour));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0a192f; /* Ton bleu nuit */
+    color: #ffffff;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+} 
+   
+
+/* 2. LE HEADER : Bloqué en haut de l'écran */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #0a192f; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    
+    /* Propriétés magiques pour l'immobilité */
+    position: fixed;    /* Décolle le header pour le faire flotter */
+    top: 0;             /* Le colle au plafond de l'écran */
+    left: 0;            /* Le colle au bord gauche */
+    width: 100%;        /* Force la pleine largeur */
+    z-index: 1000;      /* Le place au-dessus des cartes de services et des boutons */
+    
+}
+
+/* 3. LE CONTENEUR PRINCIPAL : Poussé vers le bas */
+main, .slides-wrapper, .legal-container {
+    max-width: 1500px;      
+    /* IMPORTANT : Le premier chiffre (120px) crée l'espace vide en haut pour que 
+       le contenu commence juste EN DESSOUS du header flottant */
+    margin: 120px auto 40px auto; 
+    padding: 0 5%;          
+    box-sizing: border-box;
+}
+
+/* 1. L'effet au passage du curseur (Survol / Hover) */
+.main-header .nav-links a:hover {
+    color: var(--secondary-color); /* Le texte passe à l'orange au survol */
+}
+
+/* 2. La couleur du texte de la page actuelle (Active) */
+.main-header .nav-links a.active {
+    color: var(--secondary-color); /* Le texte reste orange pour la page active */
+}
+
+/* 3. La petite barre en dessous du nom de la page actuelle */
+.main-header .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #00bfff; /* La barre devient orange */
+    border-radius: 2px;
+    text-decoration: none;
+}
+
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.logo span {
+    color: var(--btn-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-weight: 600;
+    color: #ffffff;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--btn-color);
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* --- STYLES DES DIAPOSITIVES CONTENU --- */
+.slides-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        padding: 40px 20px;
+        flex-grow: 1;
+}
+
+.slide-container {
+        width: 100%;
+        max-width: 1200px;
+        min-height: 550px;
+        background-color: #ffffff; /* Fond blanc épuré pour le web */
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        padding: 50px;
+        justify-content: center;
+        overflow: hidden;
+}
+
+        /* Thème sombre pour certaines slides clés */
+.slide-container.dark-slide { 
+        background-color: #0a192f; 
+        color: #ffffff; 
+        border: none;
+}
+        
+.slide-container.dark-slide h1, 
+.slide-container.dark-slide h2, 
+.slide-container.dark-slide p { 
+            color: #fcfaf2; 
+}
+
+        /* Typographies internes des slides */
+h1, h2, h3 { font-family: 'Merriweather', serif; color: #0a192f; }
+p, li { font-size: 18px; line-height: 1.6; color: #475569; }
+        
+.slide-title { 
+        font-size: 36px; 
+        font-weight: 700; 
+        margin-bottom: 35px; 
+        border-left: 6px solid #ff6b00; 
+        padding-left: 15px; 
+}
+        
+.subtitle { font-size: 22px; color: #64748b; margin-top: 10px; }
+.accent-bar { width: 80px; height: 4px; background: #ff6b00; margin-bottom: 25px; }
+
+        /* Structures de disposition (Layouts) */
+.two-column { 
+        display: grid; 
+        grid-template-columns: 1fr 1fr; 
+        gap: 50px; 
+        align-items: center; 
+}
+        
+.image-wrapper { 
+        border-radius: 8px; 
+        overflow: hidden; 
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08); 
+        height: 350px; 
+}
+.image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Tuiles de valeurs */
+.tiled-content { display: flex; gap: 25px; width: 100%; }
+.tile { 
+        flex: 1; 
+        background: #f8fafc; 
+        padding: 30px; 
+        border: 1px solid #e2e8f0; 
+        border-radius: 8px; 
+        text-align: center; 
+}
+.tile .icon { font-size: 40px; color: #ff6b00; margin-bottom: 20px; }
+.tile h3 { font-size: 20px; margin-bottom: 12px; }
+.tile p { font-size: 15px; }
+
+        /* Frise Chronologique (Timeline) */
+.timeline-layout { 
+        position: relative; 
+        display: flex; 
+        justify-content: space-between; 
+        margin-top: 60px;
+        padding-bottom: 40px;
+}
+.timeline-line { position: absolute; top: 25px; left: 0; width: 100%; height: 3px; background: #cbd5e1; z-index: 0; }
+.timeline-item { position: relative; width: 22%; text-align: center; z-index: 1; }
+.timeline-dot { width: 18px; height: 18px; background: #ff6b00; border-radius: 50%; margin: 0 auto 20px; border: 4px solid #fff; box-shadow: 0 0 0 2px #ff6b00; }
+.timeline-content h3 { font-size: 22px; color: #ff6b00; margin-bottom: 8px; }
+.timeline-content p { font-size: 15px; }
+
+        /* Tableaux de comparaison */
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+th { background: #0a192f; color: #fff; padding: 18px; text-align: left; font-family: 'DM Sans'; font-size: 16px; }
+td { padding: 18px; border-bottom: 1px solid #e2e8f0; font-size: 16px; color: #334155; }
+tr:nth-child(even) { background-color: #f8fafc; }
+
+        /* Bloc Réseau / Bloc contact */
+.contact-box { background: rgba(255,107,0,0.08); padding: 30px; border-radius: 8px; border: 1px solid #ff6b00; display: inline-block; text-align: left; margin-top: 20px; }
+.contact-box p { font-size: 18px; margin-bottom: 10px; color: #ffffff; }
+.contact-box i { margin-right: 12px; color: #ff6b00; }
+
+
+footer {
+    background-color: #00bfff; /* Ta couleur bleu clair */
+    color: #ffffff;
+    padding: 15px 3%; /* 3% d'espace sur les côtés pour que les logos ne collent pas violemment à l'écran */
+    font-size: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    
+    /* --- CONFIGURATION FLEXBOX POUR L'ALIGNEMENT AUX COINS --- */
+    display: flex;
+    justify-content: space-between; /* Pousse les blocs vers les extrémités */
+    align-items: center; /* Centre verticalement les logos et le texte */
+}
+/* Force la taille à 12px (ou 10px si tu préfères) pour le paragraphe du footer uniquement */
+footer .footer-text {
+    flex: 2; 
+    text-align: center; 
+    margin: 0;
+    font-size: 12px !important; /* Le !important sécurise la taille contre la règle globale des slides */
+    color: #ffffff;            /* Force le texte en blanc pour écraser le gris clair #475569 */
+}
+
+/* Gestion de l'espace des blocs de logos */
+.footer-logo-container {
+    flex: 1; /* Donne une taille égale aux deux blocs de logos pour équilibrer le texte au milieu */
+    display: flex;
+    align-items: center;
+}
+
+/* Pousse spécifiquement le deuxième logo tout à fait à droite */
+.footer-logo-container:last-of-type {
+    justify-content: flex-end;
+}
+
+/* Style des images des logos dans le footer */
+.footer-logo {
+    height: 40px; /* Plus petit que dans le header pour rester discret */
+    width: auto;
+    object-fit: contain;
+    background-color: #ffffff; /* Fond blanc propre pour faire ressortir le logo */
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+/* Style du texte de copyright */
+.footer-text {
+    flex: 2; /* Donne plus d'espace au texte */
+    text-align: center; /* Force le texte à rester parfaitement au milieu */
+    margin: 0;
+}
+
+/* Liens éventuels dans le footer */
+footer a {
+    color: #ff6b00;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+

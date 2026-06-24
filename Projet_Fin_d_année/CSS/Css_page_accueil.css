@@ -1,0 +1,408 @@
+
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0a192f; /* Ton bleu nuit */
+    color: #ffffff;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* 2. LE HEADER : Bloqué en haut de l'écran */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #0a192f; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    
+    
+    /* Propriétés magiques pour l'immobilité */
+    position: fixed;    /* Décolle le header pour le faire flotter */
+    top: 0;             /* Le colle au plafond de l'écran */
+    left: 0;            /* Le colle au bord gauche */
+    width: 100%;        /* Force la pleine largeur */
+    z-index: 1000;      /* Le place au-dessus des cartes de services et des boutons */
+}
+
+/* 3. LE CONTENEUR PRINCIPAL : Poussé vers le bas */
+main, .slides-wrapper, .legal-container {
+    max-width: 1500px;      
+    /* IMPORTANT : Le premier chiffre (120px) crée l'espace vide en haut pour que 
+       le contenu commence juste EN DESSOUS du header flottant */
+    margin: 120px auto 40px auto; 
+    padding: 0 5%;          
+    box-sizing: border-box;
+}
+
+/* 1. L'effet au passage du curseur (Survol / Hover) */
+.main-header .nav-links a:hover {
+    color: var(--dark-color); /* Le texte passe à l'orange au survol */
+}
+
+/* 2. La couleur du texte de la page actuelle (Active) */
+.main-header .nav-links a.active {
+    color: var(--dark-color); /* Le texte reste orange pour la page active */
+}
+
+/* 3. La petite barre en dessous du nom de la page actuelle */
+.main-header .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--secondary-color); /* La barre devient orange */
+    border-radius: 2px;
+  
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    line-height: 1.6;
+    background: #0a192f ;
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: inherit; 
+}
+
+ul {
+    list-style: none;
+}
+
+
+:root {
+    --primary-color: #0056b3; /* Bleu corporate */
+    --secondary-color: #00bfff; /* Bleu clair d'accent */
+    --dark-color: #ff6b00;
+    --light-bg: #f4f6f9;
+    --text-muted: #ffffff;
+    --couleur-contour:#ff6b00;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: var(--light-bg);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+   
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark-color);
+   
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+.header-logo {
+    /* Crée un contour net de 2px autour des formes transparentes du logo */
+    filter: drop-shadow(2px 0px 0px var(--couleur-contour))
+            drop-shadow(-2px 0px 0px var(--couleur-contour))
+            drop-shadow(0px 2px 0px var(--couleur-contour))
+            drop-shadow(0px -2px 0px var(--couleur-contour));
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-color);
+}
+
+
+.hero {
+    background: linear-gradient(rgba(26, 37, 47, 0.8), rgba(26, 37, 47, 0.8)), 
+                url(../imagesprojets/accueil.jpeg) no-repeat center center/cover;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    font-weight: 300;
+}
+
+/* --- EN-TÊTE DU HERO (NOM DE LA MARQUE) --- */
+.hero-brand {
+    font-size: 28px;            /* Plus petit que le slogan mais bien visible */
+    font-weight: 700;
+    color: var(--dark-color); /* Ton orange (#ff6b00) */
+    text-transform: uppercase;  /* Optionnel : met le nom en majuscules pour un look pro */
+    letter-spacing: 2px;        /* Espacement des lettres */
+    margin-bottom: 10px;        /* Crée l'espace directement sous le nom et au-dessus du slogan */
+    margin-top: 100px;
+}
+
+/* Style spécifique pour le mot "Network" */
+.hero-brand span {
+    color: var(--primary-color);    /* Ton bleu royal (#0056b3) */
+}
+
+/* --- LE SLOGAN PRINCIPAL --- */
+.hero-content h1 {
+    font-size: 46px;            /* Plus grand pour marquer l'importance du slogan */
+    font-weight: 800;
+    color: #ffffff;             /* Blanc pur pour ressortir magnifiquement sur le fond sombre */
+    line-height: 1.2;
+    margin-bottom: 20px;        /* Espace entre le slogan et le paragraphe du dessous */
+    max-width: 800px;           /* Évite que le slogan ne s'étale trop sur les grands écrans */
+    margin-left: auto;          /* Centre le bloc h1 */
+    margin-right: auto;         /* Centre le bloc h1 */
+}
+
+/* --- LE PARAGRAPHE --- */
+.hero-content p {
+    font-size: 18px;
+    color: var(--bg-card);      /* Ton gris clair texturé pour une lecture douce */
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    font-weight: 300;
+}
+
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+    bottom: 30px;
+    position: fixed;
+    right: 30px ; 
+    z-index: 30 px;
+}
+
+.btn-primary:hover {
+    background-color: #004085;
+    transform: translateY(-2px);
+}
+
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: var(--dark-color);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title h2::after {
+    content: '';
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-color);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.section-title p {
+    color: var(--text-muted);
+    margin-top: 10px;
+}
+
+
+.card {
+    background: var(--light-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+
+.services-section {
+    padding: 80px 8%;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.card-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+    color: var(--dark-color);
+}
+
+.service-card p {
+    color: black;
+    font-size: 14px;
+}
+
+
+.news-section {
+    padding: 80px 8%;
+    background: #0a192f;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+.news-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.news-content {
+    padding: 25px;
+}
+
+.news-date {
+    font-size: 12px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.news-content h3 {
+    margin: 30px; 
+    color: #ff6b00;
+}
+
+.news-content p {
+    color: black;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.read-more {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 14px;
+}
+
+
+footer {
+    background-color: #00bfff; /* Ta couleur bleu clair */
+    color: #ffffff;
+    padding: 15px 3%; /* 3% d'espace sur les côtés pour que les logos ne collent pas violemment à l'écran */
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    
+    /* --- CONFIGURATION FLEXBOX POUR L'ALIGNEMENT AUX COINS --- */
+    display: flex;
+    justify-content: space-between; /* Pousse les blocs vers les extrémités */
+    align-items: center; /* Centre verticalement les logos et le texte */
+}
+
+/* Gestion de l'espace des blocs de logos */
+.footer-logo-container {
+    flex: 1; /* Donne une taille égale aux deux blocs de logos pour équilibrer le texte au milieu */
+    display: flex;
+    align-items: center;
+}
+
+/* Pousse spécifiquement le deuxième logo tout à fait à droite */
+.footer-logo-container:last-of-type {
+    justify-content: flex-end;
+}
+
+/* Style des images des logos dans le footer */
+.footer-logo {
+    height: 40px; /* Plus petit que dans le header pour rester discret */
+    width: auto;
+    object-fit: contain;
+    background-color: #ffffff; /* Fond blanc propre pour faire ressortir le logo */
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+/* Style du texte de copyright */
+.footer-text {
+    flex: 2; /* Donne plus d'espace au texte */
+    text-align: center; /* Force le texte à rester parfaitement au milieu */
+    margin: 0;
+}
+
+/* Liens éventuels dans le footer */
+footer a {
+    color: #ff6b00;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .hero-content h1 {
+        font-size: 30px;
+    }
+    
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+}
